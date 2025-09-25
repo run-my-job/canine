@@ -1,14 +1,10 @@
 name: Docker Build Test
 
-on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
+on: push
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -17,4 +13,4 @@ jobs:
         uses: docker/setup-buildx-action@v3
 
       - name: Build Docker image
-        run: docker build -t canine:test . 
+        run: docker build -t canine:test .
